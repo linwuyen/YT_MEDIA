@@ -14,10 +14,10 @@ Maintain a GitHub Actions-hosted Google Drive → YouTube publishing agent for `
 
 ## Production architecture
 - GitHub `main`: source of truth.
-- `.github/workflows/publish.yml`: production scheduler/runtime on standard `ubuntu-latest`.
+- `.github/workflows/publish.yml`: production runtime on standard `ubuntu-latest`. Manual dispatch only; the hourly schedule has been paused since 2026-11-12. Do not re-enable it without an explicit owner request.
 - GitHub Actions repository secrets: OAuth client + Drive token + YouTube token.
 - Google Drive root `.YT_MEDIA_STATE.json`: persistent idempotency/recovery state.
-- GitHub Actions `concurrency`: prevents overlapping scheduled runs.
+- GitHub Actions `concurrency`: prevents overlapping runs.
 - Local Windows scripts: OAuth bootstrap, one-time migration, and emergency console only. Do not reintroduce Windows Task Scheduler as production scheduling.
 - Google Cloud Run / Cloud Scheduler / Secret Manager / Cloud Storage are not part of production and must not be reintroduced without an explicit architecture decision.
 
@@ -27,7 +27,7 @@ Maintain a GitHub Actions-hosted Google Drive → YouTube publishing agent for `
 - `src/yt_media/media.py`: ffprobe / FFmpeg stream cleanup.
 - `src/yt_media/agent.py`: orchestration, local/Drive state selection, migration CLI.
 - `scripts/setup_github_actions.ps1`: one-time Windows → GitHub Actions cutover.
-- `.github/workflows/publish.yml`: hourly publisher.
+- `.github/workflows/publish.yml`: publisher (manual dispatch).
 
 ## Development
 Run:

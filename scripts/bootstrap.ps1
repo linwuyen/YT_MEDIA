@@ -158,4 +158,4 @@ if ($LASTEXITCODE -ne 0) { throw "Task Scheduler installation failed." }
 Write-Host ""
 Write-Host "Installation complete." -ForegroundColor Green
 Write-Host "From now on, put videos in the configured Google Drive folder."
-Write-Host "The agent checks every hour and schedules uploads automatically."
+Write-Host "Automatic runs are paused: start the Publish Drive videos workflow in GitHub Actions to publish."

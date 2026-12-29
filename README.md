@@ -2,10 +2,12 @@
 
 日常目標只有一個：**把影片丟進 Google Drive，電腦可以關機。**
 
+> **目前狀態：自動排程已暫停（2026-11-12 起）。** 影片放進 Drive 後不會自動發布，要手動執行一次 workflow，見「手動發布與恢復排程」。
+
 ```text
 Google Drive「建發用」
         ↓
-GitHub Actions（每小時第 17 分）
+GitHub Actions（目前手動觸發）
         ↓
 Analytics feedback / staged experiment / media QC
         ↓
@@ -40,6 +42,7 @@ Growth Dashboard / contextual learner
 
 ```text
 影片 → Google Drive「建發用」底下日期資料夾
+→ GitHub Actions 手動執行 Publish Drive videos
 ```
 
 掃描規則：
@@ -333,9 +336,18 @@ YouTube API 回傳 video_id
 
 Analytics 掛掉不應讓影片停更；但也**絕不能拿 fallback 假裝完整 Analytics 繼續學**。
 
-## 排程長期存活
+## 手動發布與恢復排程
 
-Public repo 長期無 activity 可能影響 scheduled workflows；`keepalive.yml` 定期建立 `[skip ci]` activity，避免 publisher 因 inactivity 停用。
+手動發布：GitHub → Actions → `Publish Drive videos` → `Run workflow`，branch 選 `main`。
+
+恢復每小時自動執行：在 `.github/workflows/publish.yml` 的 `on:` 底下加回：
+
+```yaml
+  schedule:
+    - cron: "17 * * * *"
+```
+
+Public repo 連續 60 天沒有 activity 時，GitHub 會停用 scheduled workflows。原本用來避免這件事的 `keepalive.yml`（每月一個空 commit）在暫停期間沒有作用，已移除；恢復排程時若需要，可從 git 歷史取回。
 
 ## 本機工具
 
