@@ -296,7 +296,7 @@ try {
     Write-Host ""
     Write-Host "GitHub Actions growth-system setup complete." -ForegroundColor Green
     Write-Host "Runtime: GitHub-hosted ubuntu-latest"
-    Write-Host "Schedule: hourly at minute 17"
+    Write-Host "Schedule: paused; start the workflow manually"
     Write-Host "State: Google Drive root/.YT_MEDIA_STATE.json"
     Write-Host "Learning: staged metadata -> publish-time -> thumbnail experiments"
     Write-Host "Dashboard: Actions artifact yt-media-growth-dashboard"
